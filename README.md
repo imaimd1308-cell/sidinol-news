@@ -2,8 +2,8 @@
 
 매일 아침 오늘의 주요 AI 뉴스 3건을 날짜별 페이지로 올리는 아카이브 저장소입니다. GitHub Pages로 배포됩니다.
 
-- 메인(목록): https://imaimd1308-cell.github.io/sidinol-morning-news/
-- 오늘의 호 예: https://imaimd1308-cell.github.io/sidinol-morning-news/2026-12-16.html
+- 메인(목록): https://imaimd1308-cell.github.io/sidinol-news/
+- 오늘의 호 예: https://imaimd1308-cell.github.io/sidinol-news/2026-12-16.html
 
 ## 구조
 
