@@ -75,6 +75,7 @@
     }
     .back-link:active,
     .back-link:hover { background: rgba(230, 207, 155, 0.14); }
+    .back-link[hidden] { display: none; }
     .eyebrow {
       margin: 20px 0 0;
       color: var(--gold);
@@ -163,31 +164,114 @@
     .link-btn:hover { background: var(--navy-2); }
     .link-btn:active { opacity: 0.82; }
 
-    /* ---------- 아래 이동 ---------- */
-    nav.bottom {
-      margin-top: 24px;
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      justify-content: center;
+    /* ---------- 지난 뉴스 ---------- */
+    h2.section {
+      margin: 30px 0 12px;
+      color: var(--navy);
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
     }
-    nav.bottom a {
-      flex: 1 1 140px;
-      max-width: 260px;
-      padding: 13px 14px;
-      border: 1px solid var(--line);
-      border-radius: 10px;
+    .archive {
       background: var(--paper);
-      color: var(--navy);
-      text-align: center;
-      text-decoration: none;
-      font-size: 14.5px;
-      font-weight: 700;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(16, 31, 56, 0.05);
     }
-    nav.bottom a.primary {
-      background: var(--gold);
-      border-color: var(--gold);
-      color: var(--navy);
+    .archive a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 16px 18px;
+      text-decoration: none;
+      color: inherit;
+      border-bottom: 1px solid var(--line-soft);
+    }
+    .archive a:last-child { border-bottom: none; }
+    .archive a:active { background: #f6efe0; }
+    .archive .d { color: var(--navy); font-size: 15.5px; font-weight: 700; }
+    .archive .n { margin-top: 2px; color: var(--muted); font-size: 12.5px; }
+    .archive .arrow { flex: none; color: var(--gold-deep); font-size: 15px; font-weight: 700; }
+
+    .note {
+      margin-top: 12px;
+      padding-left: 12px;
+      border-left: 2px solid var(--gold-soft);
+      color: var(--muted);
+      font-size: 12.5px;
+      line-height: 1.7;
+    }
+
+    /* ---------- 연·월 / 날짜 2단 드롭다운 ---------- */
+    .picker {
+      margin-top: 14px;
+      padding: 16px;
+      border-radius: 14px;
+      background: linear-gradient(165deg, var(--navy-2) 0%, var(--navy) 55%, var(--navy-deep) 100%);
+      border: 1px solid var(--navy-2);
+      box-shadow: 0 10px 24px rgba(16, 31, 56, 0.12);
+    }
+    .picker-title {
+      margin: 0 0 12px;
+      color: var(--gold);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+    }
+    .picker-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .field {
+      flex: 1 1 230px;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .field-label {
+      color: rgba(250, 247, 240, 0.72);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .news-select {
+      display: block;
+      width: 100%;
+      min-width: 0;
+      height: 44px;
+      padding: 0 34px 0 15px;
+      border: 1px solid rgba(230, 207, 155, 0.6);
+      border-radius: 999px;
+      background:
+        linear-gradient(45deg, transparent 50%, var(--gold-soft) 50%) right 16px center / 6px 6px no-repeat,
+        rgba(255, 250, 240, 0.06);
+      color: #fffaf0;
+      font: inherit;
+      font-size: 0.95rem;
+      font-weight: 800;
+      text-overflow: ellipsis;
+      appearance: none;
+      -webkit-appearance: none;
+      cursor: pointer;
+    }
+    .news-select:focus-visible {
+      outline: 2px solid var(--gold-soft);
+      outline-offset: 2px;
+    }
+    .news-select option {
+      background: #ffffff;
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .picker-note {
+      margin: 10px 0 0;
+      color: rgba(250, 247, 240, 0.62);
+      font-size: 11.5px;
+      line-height: 1.6;
     }
 
     footer {
@@ -213,7 +297,7 @@
     <div class="wrap">
       <div class="hero-top">
         <a class="back-link" href="https://imaimd1308-cell.github.io/instructor-page/">← 포트폴리오</a>
-        <a class="back-link" href="./index.html">← 오늘 뉴스</a>
+        <a class="back-link" id="todayNewsLink" href="./index.html" hidden>← 오늘 뉴스</a>
       </div>
       <p class="eyebrow">SIDINOL · DAILY AI BRIEF</p>
       <h1>시디놀의 아침 뉴스</h1>
@@ -277,16 +361,165 @@
       </article>
     </div>
 
-    <nav class="bottom">
-      <a class="primary" href="./index.html">오늘 뉴스 보기</a>
-      <a href="https://imaimd1308-cell.github.io/instructor-page/">포트폴리오</a>
+    <h2 class="section" id="pastTitle">지난 뉴스 보기</h2>
+    <nav class="archive" id="recentList" aria-labelledby="pastTitle">
+      <a href="./2026-12-17.html">
+        <span>
+          <div class="d">2026년 12월 17일 (목)</div>
+          <div class="n">오늘의 AI 소식 5건</div>
+        </span>
+        <span class="arrow">→</span>
+      </a>
     </nav>
+    <p class="note">최근 3일치만 목록으로 보여 드립니다. 그 이전 날짜는 아래에서 연·월을 고르고 날짜를 고르면 바로 열립니다.</p>
+
+    <div class="picker">
+      <p class="picker-title">지난 호 찾기</p>
+      <div class="picker-row">
+        <div class="field">
+          <label class="field-label" for="monthSelect">연·월 선택</label>
+          <select class="news-select" id="monthSelect">
+            <option value="2026-12">2026년 12월</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="field-label" for="daySelect">날짜 선택</label>
+          <select class="news-select" id="daySelect">
+            <option value="2026-12-17">12월 17일 (목) · 5건</option>
+          </select>
+        </div>
+      </div>
+      <p class="picker-note">실제로 발행된 연·월과 날짜만 나옵니다. 날짜를 고르면 그날 호가 바로 열립니다.</p>
+    </div>
 
     <footer>
-      <strong>시디놀의 아침 뉴스</strong> · 매일 아침 8시 10분 업데이트<br />
+      <strong>시디놀의 아침 뉴스</strong> · 매일 아침 7시 30분 업데이트<br />
       기사의 핵심 사실만 요약해 원문 링크와 함께 전해 드립니다.<br />
       이 페이지는 2026년 12월 17일(목) 호로 영구 보관됩니다.
     </footer>
   </main>
+
+  <script>
+    (function () {
+      /* 발행 목록. archive.json을 읽지 못할 때(오프라인·file:// 등) 쓰는 대비값입니다. */
+      var FALLBACK = [
+        { date: "2026-12-17", label: "2026년 12월 17일 (목)", month: "2026-12", monthLabel: "2026년 12월", count: 5 }
+      ];
+      var monthSelect = document.getElementById("monthSelect");
+      var daySelect = document.getElementById("daySelect");
+      var recentList = document.getElementById("recentList");
+      var cache = FALLBACK;
+
+      function shortLabel(item) {
+        return item.label.replace(/^\d{4}년\s*/, "");
+      }
+
+      function fillDays(items, month) {
+        daySelect.innerHTML = "";
+        items.filter(function (it) { return it.month === month; })
+          .sort(function (a, b) { return a.date < b.date ? 1 : -1; })
+          .forEach(function (it, i) {
+            var opt = document.createElement("option");
+            opt.value = it.date;
+            opt.textContent = shortLabel(it) + " · " + it.count + "건";
+            if (i === 0) { opt.selected = true; }
+            daySelect.appendChild(opt);
+          });
+      }
+
+      function monthsOf(items) {
+        var seen = [];
+        items.forEach(function (it) {
+          if (seen.indexOf(it.month) === -1) { seen.push(it.month); }
+        });
+        return seen.sort().reverse();
+      }
+
+      function fillMonths(items) {
+        var months = monthsOf(items);
+        monthSelect.innerHTML = "";
+        months.forEach(function (month, i) {
+          var found = items.filter(function (it) { return it.month === month; })[0];
+          var opt = document.createElement("option");
+          opt.value = month;
+          opt.textContent = found.monthLabel;
+          if (i === 0) { opt.selected = true; }
+          monthSelect.appendChild(opt);
+        });
+        fillDays(items, months[0]);
+      }
+
+      function fillRecent(items) {
+        var latest = items.slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; }).slice(0, 3);
+        if (!latest.length) { return; }
+        recentList.innerHTML = "";
+        latest.forEach(function (it) {
+          var a = document.createElement("a");
+          a.href = "./" + it.date + ".html";
+          var box = document.createElement("span");
+          var d = document.createElement("div");
+          d.className = "d";
+          d.textContent = it.label;
+          var n = document.createElement("div");
+          n.className = "n";
+          n.textContent = "오늘의 AI 소식 " + it.count + "건";
+          box.appendChild(d);
+          box.appendChild(n);
+          var arrow = document.createElement("span");
+          arrow.className = "arrow";
+          arrow.textContent = "→";
+          a.appendChild(box);
+          a.appendChild(arrow);
+          recentList.appendChild(a);
+        });
+      }
+
+      function render(items) {
+        var list = (items || []).filter(function (it) { return it && it.date && it.month; });
+        if (!list.length) { list = FALLBACK; }
+        cache = list;
+        fillMonths(list);
+        fillRecent(list);
+      }
+
+      monthSelect.addEventListener("change", function () {
+        fillDays(cache, monthSelect.value);
+      });
+
+      daySelect.addEventListener("change", function () {
+        if (daySelect.value) {
+          window.location.href = "./" + daySelect.value + ".html";
+        }
+      });
+
+      render(FALLBACK);
+
+      fetch("./archive.json", { cache: "no-cache" })
+        .then(function (res) { return res.ok ? res.json() : Promise.reject(new Error("no archive")); })
+        .then(function (data) {
+          render(data);
+        })
+        .catch(function () {
+          /* 대비값 유지 */
+        });
+    })();
+
+    /* 이 호가 archive.json의 최신 호가 아닐 때만 상단에 ← 오늘 뉴스 버튼을 보여 줍니다. */
+    (function () {
+      var link = document.getElementById("todayNewsLink");
+      if (!link) { return; }
+      fetch("./archive.json", { cache: "no-cache" })
+        .then(function (res) { return res.ok ? res.json() : Promise.reject(new Error("no archive")); })
+        .then(function (data) {
+          var list = (data || []).filter(function (it) { return it && it.date; });
+          if (!list.length) { return; }
+          var latest = list.reduce(function (a, b) { return a.date > b.date ? a : b; }).date;
+          if (latest !== "2026-12-17") { link.hidden = false; }
+        })
+        .catch(function () {
+          /* 확인하지 못하면 숨긴 채로 둡니다. */
+        });
+    })();
+  </script>
 </body>
 </html>
