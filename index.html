@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f6f5f1" />
+  <title>시디놀의 아침 뉴스</title>
+  <style>
+    :root {
+      --bg: #f6f5f1;
+      --paper: #ffffff;
+      --ink: #1a1d21;
+      --muted: #5b636e;
+      --line: #e2dfd7;
+      --accent: #4c3fb1;
+      --accent-soft: #f0edff;
+      --tag-bg: #eef2f6;
+      --tag-ink: #334155;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #121417;
+        --paper: #1b1e23;
+        --ink: #f1f3f5;
+        --muted: #a1a9b5;
+        --line: #2d323b;
+        --accent: #a69bff;
+        --accent-soft: #262244;
+        --tag-bg: #262b33;
+        --tag-ink: #cbd5e1;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      padding: 18px 16px calc(32px + env(safe-area-inset-bottom));
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    .wrap { max-width: 720px; margin: 0 auto; }
+    header {
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+    }
+    .kicker {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 27px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+    .tagline { margin-top: 6px; font-size: 14px; color: var(--muted); }
+    h2.section {
+      margin: 26px 0 12px;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+    .latest {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px 18px 16px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    }
+    .latest:active { opacity: 0.8; }
+    .badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #ffffff;
+      background: var(--accent);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    @media (prefers-color-scheme: dark) {
+      .badge { color: #14121f; }
+    }
+    .latest .date { font-size: 20px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.3; }
+    .latest .sub { margin-top: 2px; font-size: 13.5px; color: var(--muted); }
+    .latest ul {
+      list-style: none;
+      margin: 14px 0 14px;
+      padding: 12px 0 0;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .latest li { display: flex; flex-direction: column; gap: 2px; }
+    .latest li .src { font-size: 12px; font-weight: 600; color: var(--accent); }
+    .latest li .ttl { font-size: 15px; font-weight: 600; line-height: 1.45; }
+    .latest .go {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 9px 13px;
+      border-radius: 9px;
+    }
+    .archive {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .archive a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 15px 18px;
+      text-decoration: none;
+      color: inherit;
+      border-bottom: 1px solid var(--line);
+    }
+    .archive a:last-child { border-bottom: none; }
+    .archive a:active { background: var(--accent-soft); }
+    .archive .d { font-size: 15.5px; font-weight: 700; }
+    .archive .n { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+    .archive .arrow { color: var(--accent); font-size: 15px; font-weight: 700; flex: none; }
+    .note {
+      margin-top: 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    footer {
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      font-size: 12.5px;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.7;
+    }
+    @media (max-width: 380px) {
+      h1 { font-size: 24px; }
+      .latest .date { font-size: 18.5px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <span class="kicker">DAILY AI BRIEF</span>
+      <h1>시디놀의 아침 뉴스</h1>
+      <div class="tagline">매일 아침 8시 10분, 오늘의 주요 AI 소식 3선</div>
+    </header>
+
+    <a class="latest" id="latest" href="./2026-12-16.html">
+      <span class="badge">최신 호</span>
+      <div class="date">2026년 12월 16일 (수)</div>
+      <div class="sub">오늘의 주요 AI 소식 3선</div>
+      <ul>
+        <li>
+          <span class="src">파이낸셜뉴스</span>
+          <span class="ttl">파쇄기로 갈아 버린 문서 4장, AI가 20분 만에 복원했습니다</span>
+        </li>
+        <li>
+          <span class="src">한국경제</span>
+          <span class="ttl">"100m 세차장 걸어갈까?" 질문에 '모두의 AI' 3사 모두 엉뚱한 답변</span>
+        </li>
+        <li>
+          <span class="src">연합뉴스</span>
+          <span class="ttl">대신 전화 걸고 KTX 예매까지…직접 써본 '모두의 AI' 명암</span>
+        </li>
+      </ul>
+      <span class="go">오늘 호 전체 보기 →</span>
+    </a>
+
+    <h2 class="section">지난 뉴스 보기</h2>
+    <nav class="archive" aria-label="날짜별 뉴스 목록">
+      <a href="./2026-12-16.html">
+        <span>
+          <div class="d">2026년 12월 16일 (수)</div>
+          <div class="n">오늘의 AI 소식 3건 · 첫 번째 호</div>
+        </span>
+        <span class="arrow">→</span>
+      </a>
+    </nav>
+    <div class="note">모든 호는 날짜별 주소(예: 2026-12-16.html)로 영구 보관됩니다. 나중에 내용이 바뀌지 않습니다.</div>
+
+    <footer>
+      시디놀의 아침 뉴스 · 매일 아침 8시 10분 업데이트<br />
+      기사의 핵심 사실만 요약해 원문 링크와 함께 전해 드립니다.
+    </footer>
+  </div>
+</body>
+</html>
