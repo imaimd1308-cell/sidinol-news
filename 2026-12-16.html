@@ -53,7 +53,7 @@
     .hero-top {
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: flex-start;
       flex-wrap: wrap;
       gap: 8px;
     }
@@ -75,17 +75,6 @@
     }
     .back-link:active,
     .back-link:hover { background: rgba(230, 207, 155, 0.14); }
-    .archive-link {
-      flex: none;
-      white-space: nowrap;
-      color: var(--ivory);
-      font-size: 0.85rem;
-      font-weight: 700;
-      text-decoration: none;
-      border-bottom: 1px solid rgba(230, 207, 155, 0.55);
-      padding-bottom: 2px;
-    }
-    .archive-link:hover { color: var(--gold-soft); }
     .eyebrow {
       margin: 20px 0 0;
       color: var(--gold);
@@ -224,7 +213,7 @@
     <div class="wrap">
       <div class="hero-top">
         <a class="back-link" href="https://imaimd1308-cell.github.io/instructor-page/">← 포트폴리오</a>
-        <a class="archive-link" href="./index.html">지난 뉴스 보기</a>
+        <a class="back-link" href="./index.html">← 오늘 뉴스</a>
       </div>
       <p class="eyebrow">SIDINOL · DAILY AI BRIEF</p>
       <h1>시디놀의 아침 뉴스</h1>
@@ -243,7 +232,7 @@
           <span class="source">파이낸셜뉴스</span>
         </div>
         <h2>파쇄기로 갈아 버린 문서 4장, AI가 20분 만에 복원했습니다</h2>
-        <p>미국 스탠퍼드대 연구자가 보안용 파쇄기로 자른 문서 4장을 유리판에 펼쳐 사진으로 찍은 뒤, 오픈AI의 최신 모델 GPT-6.3 아스트라로 20분 만에 원래 모습대로 맞춰 냈습니다. 글자뿐 아니라 컬러 사진까지 복원해 내면서, 이제는 문서 파쇄만으로는 안심하기 어렵다는 반응이 나옵니다.</p>
+        <p>스탠퍼드대 연구자가 파쇄기로 자른 문서 4장을 사진으로 찍어 GPT-6.3 아스트라로 20분 만에 복원했습니다. 컬러 사진까지 되살아났습니다.</p>
         <a class="link-btn" href="https://v.daum.net/v/20261216154632242" target="_blank" rel="noopener">원문 기사 보기 ↗</a>
       </article>
 
@@ -253,7 +242,7 @@
           <span class="source">한국경제</span>
         </div>
         <h2>"100m 세차장 걸어갈까?" 질문에 '모두의 AI' 3사 모두 엉뚱한 답변</h2>
-        <p>15일 정식 출시된 대국민 무료 AI '모두의 AI' 3종(에이닷올·톡톡박사·이음큐브)에 세차를 하러 갈 때 걸어갈지 묻자 모두 걸어가라고 답해 화제가 됐습니다. 소수점 비교(9.11과 9.9) 오답 등 기본 추론 성능에서 해외 모델과 격차가 크다는 지적이 나옵니다.</p>
+        <p>15일 출시된 '모두의 AI' 3종은 100m 세차장까지 걸어가라고 답했습니다. 9.11·9.9 비교 오답처럼 추론 격차가 큽니다.</p>
         <a class="link-btn" href="https://www.hankyung.com/article/202612164266g" target="_blank" rel="noopener">원문 기사 보기 ↗</a>
       </article>
 
@@ -263,7 +252,7 @@
           <span class="source">연합뉴스</span>
         </div>
         <h2>대신 전화 걸고 KTX 예매까지…직접 써본 '모두의 AI' 명암</h2>
-        <p>SKT 에이닷올은 가족에게 대신 전화를 걸어주고 카카오 톡톡박사는 카톡 안에서 KTX 좌석 배정과 반복 알림 등록까지 지원해 입문용으로 쓸 만하다는 평을 받았습니다. 다만 매번 카드번호를 직접 입력해야 하고, 작은 글씨와 긴 답변이 고령층에게는 다소 불편하다는 지적도 함께 나왔습니다.</p>
+        <p>에이닷올은 대신 전화를 걸고, 톡톡박사는 카톡에서 KTX 예매까지 해 줍니다. 다만 카드번호 입력과 작은 글씨는 불편하다는 지적도 나옵니다.</p>
         <a class="link-btn" href="https://www.yna.co.kr/view/AKR20261215124500017" target="_blank" rel="noopener">원문 기사 보기 ↗</a>
       </article>
 
@@ -273,7 +262,7 @@
           <span class="source">조선비즈</span>
         </div>
         <h2>구글 AI 비서 '제미나이 에이전트', 한국 포함 4개국서 무료로 열렸습니다</h2>
-        <p>구글이 15일 한국과 미국, 캐나다, 호주 4개국에서 개인용 '제미나이 에이전트'를 무료로 내놓았습니다. 지메일과 캘린더를 살펴 매일 아침 우선순위와 겹치는 일정을 정리해 주고, 미납 청구서나 답장이 급한 메일을 먼저 알려줍니다. 안드로이드와 iOS, 웹, 맥OS, 윈도우에서 쓸 수 있고, 메시지 발송이나 결제처럼 중요한 일은 이용자가 승인해야 진행됩니다.</p>
+        <p>구글이 15일 한국·미국·캐나다·호주에서 '제미나이 에이전트'를 무료로 열었습니다. 아침 일정과 급한 메일을 정리하고, 발송·결제는 승인을 받습니다.</p>
         <a class="link-btn" href="https://www.chosun.com/economy/tech_it/2026/12/15/GU3TIYRZMJRWIMLGGBSDGMRXHA/" target="_blank" rel="noopener">원문 기사 보기 ↗</a>
       </article>
 
@@ -283,14 +272,14 @@
           <span class="source">전자신문</span>
         </div>
         <h2>"말로 시키면 척척" 오픈AI '스카이다이브', 컴퓨터를 직접 조작합니다</h2>
-        <p>오픈AI가 14일(현지시간) 말이나 글로 지시하면 화면을 보고 마우스 클릭과 키보드 입력을 대신하는 '스카이다이브'를 공개했습니다. 화면을 사진으로 반복해서 넘겨보던 기존 방식과 달리 실시간 영상을 계속 받아, 새 화면을 확인하고 클릭하기까지 걸리는 시간이 기본 설정에서 17배, 최고속 설정에서 26배 짧아졌습니다. 국내에서도 맥용 챗GPT 앱의 프로·비즈니스 프리미엄 이용자가 쓸 수 있고, 메시지 발송이나 파일 영구 삭제 전에는 이용자 확인을 받습니다.</p>
+        <p>오픈AI가 화면을 보며 마우스·키보드 조작을 대신하는 '스카이다이브'를 공개했습니다. 클릭까지 걸리는 시간이 최고 26배 짧아졌습니다.</p>
         <a class="link-btn" href="https://www.etnews.com/20261215000020" target="_blank" rel="noopener">원문 기사 보기 ↗</a>
       </article>
     </div>
 
     <nav class="bottom">
-      <a class="primary" href="./index.html">지난 뉴스 보기</a>
-      <a href="./index.html#latest">최신 호 보기</a>
+      <a class="primary" href="./index.html">오늘 뉴스 보기</a>
+      <a href="https://imaimd1308-cell.github.io/instructor-page/">포트폴리오</a>
     </nav>
 
     <footer>
