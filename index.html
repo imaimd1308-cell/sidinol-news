@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#f6f5f1" />
+  <meta name="theme-color" content="#101f38" />
   <title>시디놀의 아침 뉴스</title>
   <meta property="og:type" content="website" />
   <meta property="og:title" content="시디놀의 아침 뉴스 · 매일 아침 AI 소식 5선" />
@@ -15,35 +15,25 @@
   <meta property="og:image:alt" content="시디놀의 아침 뉴스 2026년 12월 16일 — 오늘의 AI 소식 5선 카드" />
   <style>
     :root {
-      --bg: #f6f5f1;
+      --navy-deep: #0a1628;
+      --navy: #101f38;
+      --navy-2: #172a4a;
+      --gold: #c8a45d;
+      --gold-soft: #e6cf9b;
+      --gold-deep: #94722f;
+      --ivory: #faf7f0;
       --paper: #ffffff;
-      --ink: #1a1d21;
-      --muted: #5b636e;
-      --line: #e2dfd7;
-      --accent: #4c3fb1;
-      --accent-soft: #f0edff;
-      --tag-bg: #eef2f6;
-      --tag-ink: #334155;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #121417;
-        --paper: #1b1e23;
-        --ink: #f1f3f5;
-        --muted: #a1a9b5;
-        --line: #2d323b;
-        --accent: #a69bff;
-        --accent-soft: #262244;
-        --tag-bg: #262b33;
-        --tag-ink: #cbd5e1;
-      }
+      --ink: #17243c;
+      --muted: #5b6474;
+      --line: #e7dfd0;
+      --line-soft: #f1ebdf;
     }
     * { box-sizing: border-box; }
     html { -webkit-text-size-adjust: 100%; }
     body {
       margin: 0;
-      padding: 18px 16px calc(32px + env(safe-area-inset-bottom));
-      background: var(--bg);
+      padding: 0 0 calc(32px + env(safe-area-inset-bottom));
+      background: var(--ivory);
       color: var(--ink);
       font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
       line-height: 1.65;
@@ -51,136 +41,184 @@
       word-break: keep-all;
       overflow-wrap: anywhere;
     }
-    .wrap { max-width: 720px; margin: 0 auto; }
-    header {
-      border-bottom: 2px solid var(--ink);
-      padding-bottom: 14px;
-      margin-bottom: 20px;
+    .wrap { max-width: 720px; margin: 0 auto; padding: 0 16px; }
+
+    /* ---------- 상단 헤더 ---------- */
+    .hero {
+      background: linear-gradient(165deg, var(--navy-2) 0%, var(--navy) 55%, var(--navy-deep) 100%);
+      color: var(--ivory);
+      padding: 20px 0 26px;
+      border-bottom: 3px solid var(--gold);
     }
-    .kicker {
-      display: inline-block;
-      font-size: 11.5px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 3px 9px;
+    .hero .wrap { position: relative; }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 34px;
+      padding: 0 15px;
+      border: 1px solid rgba(230, 207, 155, 0.6);
       border-radius: 999px;
-      margin-bottom: 8px;
+      background: transparent;
+      color: var(--gold-soft);
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.2s ease;
+    }
+    .back-link:active,
+    .back-link:hover { background: rgba(230, 207, 155, 0.14); }
+    .eyebrow {
+      margin: 20px 0 0;
+      color: var(--gold);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
     }
     h1 {
-      margin: 0;
-      font-size: 27px;
+      margin: 6px 0 0;
+      color: var(--ivory);
+      font-size: 29px;
       font-weight: 800;
       letter-spacing: -0.02em;
-      line-height: 1.25;
+      line-height: 1.3;
     }
-    .tagline { margin-top: 6px; font-size: 14px; color: var(--muted); }
-    h2.section {
-      margin: 26px 0 12px;
-      font-size: 17px;
-      font-weight: 800;
-      letter-spacing: -0.01em;
+    .tagline {
+      margin: 8px 0 0;
+      color: rgba(250, 247, 240, 0.74);
+      font-size: 14px;
     }
+
+    /* ---------- 최신 호 ---------- */
     .latest {
       display: block;
+      position: relative;
+      margin: 22px 0 0;
+      padding: 20px 18px 18px;
       text-decoration: none;
       color: inherit;
       background: var(--paper);
       border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 18px 18px 16px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+      border-top: 3px solid var(--gold);
+      border-radius: 14px;
+      box-shadow: 0 10px 24px rgba(16, 31, 56, 0.08);
     }
-    .latest:active { opacity: 0.8; }
+    .latest:active { opacity: 0.86; }
     .badge {
       display: inline-block;
-      font-size: 11.5px;
-      font-weight: 700;
-      color: #ffffff;
-      background: var(--accent);
-      padding: 3px 9px;
+      margin-bottom: 10px;
+      padding: 3px 10px;
       border-radius: 999px;
-      margin-bottom: 8px;
+      background: var(--gold);
+      color: var(--navy);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
     }
-    @media (prefers-color-scheme: dark) {
-      .badge { color: #14121f; }
+    .latest .date {
+      color: var(--navy);
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.3;
     }
-    .latest .date { font-size: 20px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.3; }
-    .latest .sub { margin-top: 2px; font-size: 13.5px; color: var(--muted); }
+    .latest .sub { margin-top: 2px; color: var(--muted); font-size: 13.5px; }
     .latest ul {
       list-style: none;
-      margin: 14px 0 14px;
-      padding: 12px 0 0;
-      border-top: 1px solid var(--line);
+      margin: 14px 0;
+      padding: 14px 0 0;
+      border-top: 1px solid var(--line-soft);
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 11px;
     }
     .latest li { display: flex; flex-direction: column; gap: 2px; }
-    .latest li .src { font-size: 12px; font-weight: 600; color: var(--accent); }
-    .latest li .ttl { font-size: 15px; font-weight: 600; line-height: 1.45; }
+    .latest li .src {
+      color: var(--gold-deep);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .latest li .ttl { color: var(--ink); font-size: 15px; font-weight: 600; line-height: 1.45; }
     .latest .go {
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      padding: 10px 15px;
+      border-radius: 8px;
+      background: var(--navy);
+      color: var(--ivory);
       font-size: 14.5px;
       font-weight: 700;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 9px 13px;
-      border-radius: 9px;
+    }
+
+    /* ---------- 지난 뉴스 ---------- */
+    h2.section {
+      margin: 30px 0 12px;
+      color: var(--navy);
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
     }
     .archive {
       background: var(--paper);
       border: 1px solid var(--line);
-      border-radius: 16px;
+      border-radius: 14px;
       overflow: hidden;
+      box-shadow: 0 6px 18px rgba(16, 31, 56, 0.05);
     }
     .archive a {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 15px 18px;
+      padding: 16px 18px;
       text-decoration: none;
       color: inherit;
-      border-bottom: 1px solid var(--line);
+      border-bottom: 1px solid var(--line-soft);
     }
     .archive a:last-child { border-bottom: none; }
-    .archive a:active { background: var(--accent-soft); }
-    .archive .d { font-size: 15.5px; font-weight: 700; }
-    .archive .n { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
-    .archive .arrow { color: var(--accent); font-size: 15px; font-weight: 700; flex: none; }
+    .archive a:active { background: #f6efe0; }
+    .archive .d { color: var(--navy); font-size: 15.5px; font-weight: 700; }
+    .archive .n { margin-top: 2px; color: var(--muted); font-size: 12.5px; }
+    .archive .arrow { flex: none; color: var(--gold-deep); font-size: 15px; font-weight: 700; }
+
     .note {
       margin-top: 12px;
-      font-size: 12.5px;
+      padding-left: 12px;
+      border-left: 2px solid var(--gold-soft);
       color: var(--muted);
+      font-size: 12.5px;
       line-height: 1.7;
     }
+
     footer {
-      margin-top: 22px;
-      padding-top: 14px;
+      margin-top: 28px;
+      padding-top: 16px;
       border-top: 1px solid var(--line);
-      font-size: 12.5px;
       color: var(--muted);
+      font-size: 12.5px;
       text-align: center;
-      line-height: 1.7;
+      line-height: 1.75;
     }
+    footer strong { color: var(--navy); font-weight: 700; }
+
     @media (max-width: 380px) {
-      h1 { font-size: 24px; }
-      .latest .date { font-size: 18.5px; }
+      h1 { font-size: 25px; }
+      .latest .date { font-size: 19px; }
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <span class="kicker">DAILY AI BRIEF</span>
+  <header class="hero">
+    <div class="wrap">
+      <a class="back-link" href="https://imaimd1308-cell.github.io/instructor-page/">← 포트폴리오</a>
+      <p class="eyebrow">SIDINOL · DAILY AI BRIEF</p>
       <h1>시디놀의 아침 뉴스</h1>
-      <div class="tagline">매일 아침 8시 10분, 오늘의 주요 AI 소식 5선</div>
-    </header>
+      <p class="tagline">매일 아침 8시 10분, 오늘의 주요 AI 소식 5선</p>
+    </div>
+  </header>
 
+  <main class="wrap">
     <a class="latest" id="latest" href="./2026-12-16.html">
       <span class="badge">최신 호</span>
       <div class="date">2026년 12월 16일 (수)</div>
@@ -223,9 +261,9 @@
     <div class="note">모든 호는 날짜별 주소(예: 2026-12-16.html)로 영구 보관됩니다. 나중에 내용이 바뀌지 않습니다.</div>
 
     <footer>
-      시디놀의 아침 뉴스 · 매일 아침 8시 10분 업데이트<br />
+      <strong>시디놀의 아침 뉴스</strong> · 매일 아침 8시 10분 업데이트<br />
       기사의 핵심 사실만 요약해 원문 링크와 함께 전해 드립니다.
     </footer>
-  </div>
+  </main>
 </body>
 </html>
