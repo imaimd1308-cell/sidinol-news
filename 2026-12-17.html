@@ -397,7 +397,7 @@
       <a href="./2026-12-17.html">
         <span>
           <div class="d">2026년 12월 17일 (목)</div>
-          <div class="n">오늘의 AI 소식 5건</div>
+          <div class="n">모두의 AI, 첫날 엉뚱한 답변 논란 외 4건</div>
         </span>
         <span class="arrow">→</span>
       </a>
@@ -434,7 +434,7 @@
     (function () {
       /* 발행 목록. archive.json을 읽지 못할 때(오프라인·file:// 등) 쓰는 대비값입니다. */
       var FALLBACK = [
-        { date: "2026-12-17", label: "2026년 12월 17일 (목)", month: "2026-12", monthLabel: "2026년 12월", count: 5 }
+        { date: "2026-12-17", label: "2026년 12월 17일 (목)", month: "2026-12", monthLabel: "2026년 12월", count: 5, headline: "모두의 AI, 첫날 엉뚱한 답변 논란 외 4건" }
       ];
       var monthSelect = document.getElementById("monthSelect");
       var daySelect = document.getElementById("daySelect");
@@ -493,7 +493,7 @@
           d.textContent = it.label;
           var n = document.createElement("div");
           n.className = "n";
-          n.textContent = "오늘의 AI 소식 " + it.count + "건";
+          n.textContent = it.headline || ("오늘의 AI 소식 " + it.count + "건");
           box.appendChild(d);
           box.appendChild(n);
           var arrow = document.createElement("span");
