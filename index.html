@@ -163,35 +163,45 @@
       font-weight: 700;
       white-space: nowrap;
     }
+    .card-head {
+      display: flex;
+      align-items: stretch;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 5px;
+    }
+    .card-head-left {
+      min-width: 0;
+      flex: 1;
+    }
     h2 {
-      margin: 0 0 5px;
+      margin: 0;
       color: var(--navy);
-      font-size: 16.5px;
-      letter-spacing: -0.02em;
+      font-size: 15.5px;
       font-weight: 800;
-      line-height: 1.38;
-      letter-spacing: -0.01em;
+      line-height: 1.32;
+      letter-spacing: -0.025em;
     }
     p { margin: 0; color: var(--muted); font-size: 14.5px; line-height: 1.62; }
     .src-link {
       display: inline-flex;
       flex: none;
       align-items: center;
-      margin-left: auto;
-      padding: 3px 10px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      background: #fffaf0;
-      color: var(--gold-deep);
-      font-size: 11.5px;
+      justify-content: center;
+      padding: 0 13px;
+      border: 1.5px solid var(--gold);
+      border-radius: 10px;
+      background: var(--navy);
+      color: #faf7f0;
+      font-size: 13px;
       font-weight: 800;
       letter-spacing: 0.01em;
       text-decoration: none;
       white-space: nowrap;
-      transition: background 0.2s ease;
+      transition: opacity 0.2s ease;
     }
     .src-link:hover,
-    .src-link:active { background: #f6efe0; }
+    .src-link:active { opacity: 0.88; }
 
     /* ---------- 지난 뉴스 ---------- */
     h2.section {
@@ -356,52 +366,72 @@
 
       <div class="cards">
         <article>
-          <div class="num-row">
-            <span class="num">01 ·</span>
-            <span class="source">한국경제</span>
-            <a class="src-link" href="https://www.hankyung.com/article/202612164266g" target="_blank" rel="noopener">원문 ↗</a>
+        <div class="card-head">
+          <div class="card-head-left">
+            <div class="num-row">
+              <span class="num">01 ·</span>
+              <span class="source">한국경제</span>
+            </div>
+            <h2>모두의 AI, 첫날 엉뚱한 답변 논란</h2>
           </div>
-          <h2>모두의 AI, 첫날 엉뚱한 답변 논란</h2>
+          <a class="src-link" href="https://www.hankyung.com/article/202612164266g" target="_blank" rel="noopener">원문 ↗</a>
+        </div>
           <p>정부의 무료 AI '모두의 AI'가 출시 첫날 100m 세차장을 걸어가라는 엉뚱한 답변으로 논란입니다.</p>
         </article>
 
         <article>
-          <div class="num-row">
-            <span class="num">02 ·</span>
-            <span class="source">머니투데이</span>
-            <a class="src-link" href="https://www.mt.co.kr/tech/2026/12/17/2026121619465161971" target="_blank" rel="noopener">원문 ↗</a>
+        <div class="card-head">
+          <div class="card-head-left">
+            <div class="num-row">
+              <span class="num">02 ·</span>
+              <span class="source">머니투데이</span>
+            </div>
+            <h2>네이버, 예약·결제 AI '버드' 출시</h2>
           </div>
-          <h2>네이버, 예약·결제 AI '버드' 출시</h2>
+          <a class="src-link" href="https://www.mt.co.kr/tech/2026/12/17/2026121619465161971" target="_blank" rel="noopener">원문 ↗</a>
+        </div>
           <p>네이버가 단골 미용실 예약부터 예약금 결제까지 대화로 처리하는 AI 비서 '버드'를 출시했습니다.</p>
         </article>
 
         <article>
-          <div class="num-row">
-            <span class="num">03 ·</span>
-            <span class="source">구글 공식 블로그</span>
-            <a class="src-link" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/" target="_blank" rel="noopener">원문 ↗</a>
+        <div class="card-head">
+          <div class="card-head-left">
+            <div class="num-row">
+              <span class="num">03 ·</span>
+              <span class="source">구글 공식 블로그</span>
+            </div>
+            <h2>구글, 안 끊기는 음성 AI 공개</h2>
           </div>
-          <h2>구글, 안 끊기는 음성 AI 공개</h2>
+          <a class="src-link" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/" target="_blank" rel="noopener">원문 ↗</a>
+        </div>
           <p>구글이 듣기와 말하기를 동시에 처리해, 말 중에 끼어들어도 끊기지 않는 음성 AI를 공개했습니다.</p>
         </article>
 
         <article>
-          <div class="num-row">
-            <span class="num">04 ·</span>
-            <span class="source">파이낸셜뉴스</span>
-            <a class="src-link" href="https://v.daum.net/v/20261216154632242" target="_blank" rel="noopener">원문 ↗</a>
+        <div class="card-head">
+          <div class="card-head-left">
+            <div class="num-row">
+              <span class="num">04 ·</span>
+              <span class="source">파이낸셜뉴스</span>
+            </div>
+            <h2>파쇄 서류 4장, AI가 20분 만에 복원</h2>
           </div>
-          <h2>파쇄 서류 4장, AI가 20분 만에 복원</h2>
+          <a class="src-link" href="https://v.daum.net/v/20261216154632242" target="_blank" rel="noopener">원문 ↗</a>
+        </div>
           <p>스탠퍼드대 연구자가 파쇄기로 자른 서류 4장을 사진 찍어 AI로 20분 만에 복원해 화제입니다.</p>
         </article>
 
         <article>
-          <div class="num-row">
-            <span class="num">05 ·</span>
-            <span class="source">연합뉴스</span>
-            <a class="src-link" href="https://www.yna.co.kr/view/AKR20261217012800091" target="_blank" rel="noopener">원문 ↗</a>
+        <div class="card-head">
+          <div class="card-head-left">
+            <div class="num-row">
+              <span class="num">05 ·</span>
+              <span class="source">연합뉴스</span>
+            </div>
+            <h2>구글, 아동 계정 AI로 1.4조원 벌금</h2>
           </div>
-          <h2>구글, 아동 계정 AI로 1.4조원 벌금</h2>
+          <a class="src-link" href="https://www.yna.co.kr/view/AKR20261217012800091" target="_blank" rel="noopener">원문 ↗</a>
+        </div>
           <p>미국 FTC가 부모 동의 없이 아동 계정에 AI를 켠 구글에 1조4천억원 벌금을 부과했습니다.</p>
         </article>
       </div>
