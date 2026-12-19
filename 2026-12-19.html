@@ -4,6 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#101f38" />
+  <script>
+    // 카톡 공유 모드(?share=1)에서만 하단 공유 버튼을 보여 준다. 일반 방문 화면은 그대로 유지.
+    (function () {
+      var q = new URLSearchParams(location.search);
+      if (q.get('share') === '1') { document.documentElement.classList.add('share-mode'); }
+    })();
+  </script>
   <title>시디놀의 아침 뉴스 · 2026년 12월 19일 (토)</title>
   <meta property="og:type" content="website" />
   <meta property="og:title" content="오늘의 AI 뉴스 5선 바로 보기" />
@@ -296,6 +303,61 @@
     }
     footer strong { color: var(--navy); font-weight: 700; }
 
+    /* ---------- 카톡 공유 모드 (?share=1): 하단 노란 카카오 버튼 ---------- */
+    .share-bar { display: none; }
+    .share-mode .share-bar {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 8px;
+      position: fixed;
+      left: 50%;
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
+      transform: translateX(-50%);
+      width: min(calc(100vw - 24px), 496px);
+      z-index: 55;
+    }
+    /* 하단 고정 공유 바(높이 --share-h)에 푸터가 가리지 않도록 본문 아래 여백을 비운다 */
+    .share-mode body {
+      padding-bottom: calc(env(safe-area-inset-bottom, 0px) + var(--share-h, 54px) + 28px);
+    }
+    .share-btn {
+      width: 100%;
+      height: 54px;
+      border: 0;
+      border-radius: 16px;
+      font-family: inherit;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      color: #191600;
+      background: #fee500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      box-shadow: 0 8px 22px rgba(16, 31, 56, 0.28), 0 0 16px rgba(254, 229, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      -webkit-user-select: none;
+      user-select: none;
+      transition: transform 0.12s ease, filter 0.2s ease;
+    }
+    .share-btn:active { transform: scale(0.97); filter: brightness(0.96); }
+    .share-status {
+      margin: 0;
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.4;
+      text-align: center;
+      color: #ffe9a8;
+      background: rgba(16, 31, 56, 0.95);
+      border: 1px solid rgba(200, 164, 93, 0.75);
+      box-shadow: 0 8px 20px rgba(16, 31, 56, 0.25);
+    }
+    .share-status:empty { display: none; }
+
     @media (max-width: 380px) {
       h1 { font-size: 25px; }
       h2 { font-size: 17px; }
@@ -446,6 +508,11 @@
     </footer>
   </main>
 
+  <div class="share-bar" id="shareBar">
+    <p class="share-status" id="shareStatus" role="status" aria-live="polite"></p>
+    <button class="share-btn" id="shareBtn" type="button">카카오톡으로 카드 보내기</button>
+  </div>
+
   <script>
     (function () {
       /* 발행 목록. archive.json을 읽지 못할 때(오프라인·file:// 등) 쓰는 대비값입니다. */
@@ -568,6 +635,89 @@
         .catch(function () {
           /* 확인하지 못하면 숨긴 채로 둡니다. */
         });
+    })();
+  </script>
+
+  <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.4/kakao.min.js" onerror="window.__kakaoSdkFailed=true"></script>
+  <script>
+    /* ── 카카오톡 카드 공유 (?share=1) ── */
+    (function () {
+      var KAKAO_JS_KEY = 'fc69733a584ccb30ce1853f29b4a49c8';
+      var SHARE_URL = 'https://imaimd1308-cell.github.io/sidinol-news/2026-12-19.html';
+      var SHARE_IMAGE = 'https://imaimd1308-cell.github.io/sidinol-news/2026-12-19-card.png';
+      var SHARE_TITLE = '시디놀의 아침 AI 뉴스 · 12월 19일 (토)';
+      var SHARE_DESC = '1. 일상어로 특허 찾고 AI에 묻는다\n2. 현대차, 새만금에 10조 AI센터\n3. 정부, AI 쇼핑·결제 안전성 검증\n4. 구글, 새 AI \'제미나이 헬륨\'\n5. 챗GPT 음성, 이제 영상도 본다';
+      var SHARE_ERR_LOAD = '카카오톡 공유 기능을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.';
+      var SHARE_ERR_SEND = '카카오톡 공유를 띄우지 못했습니다. 잠시 후 다시 시도해 주세요.';
+      var shareMode = document.documentElement.classList.contains('share-mode');
+      var shareBtn = document.getElementById('shareBtn');
+      var shareStatus = document.getElementById('shareStatus');
+      var shareBarEl = document.getElementById('shareBar');
+
+      function shareSetStatus(text) {
+        if (shareStatus) { shareStatus.textContent = text || ''; }
+        syncShareSpace();
+      }
+      /* 카톡 공유 바(안내 문구 포함)의 실제 높이를 재어 하단 여백에 반영한다 */
+      function syncShareSpace() {
+        if (!shareMode || !shareBarEl) { return; }
+        var h = shareBarEl.offsetHeight || 54;
+        document.documentElement.style.setProperty('--share-h', h + 'px');
+      }
+      function kakaoSdk() {
+        // SDK 2.7.x는 Kakao.init() 전에는 Kakao.Share 모듈을 만들어 두지 않는다.
+        return typeof window.Kakao !== 'undefined' && window.Kakao &&
+          typeof window.Kakao.init === 'function' && typeof window.Kakao.isInitialized === 'function';
+      }
+      function kakaoReady() {
+        return kakaoSdk() && !!window.Kakao.Share && typeof window.Kakao.Share.sendDefault === 'function';
+      }
+      function kakaoInit() {
+        if (!kakaoSdk()) { return false; }
+        try {
+          if (!window.Kakao.isInitialized()) { window.Kakao.init(KAKAO_JS_KEY); }
+          return !!window.Kakao.isInitialized() && kakaoReady();
+        } catch (e) { return false; }
+      }
+      function shareToKakao() {
+        if (!kakaoInit()) {
+          shareSetStatus(SHARE_ERR_LOAD);
+          return;
+        }
+        shareSetStatus('');
+        try {
+          var ret = window.Kakao.Share.sendDefault({
+            objectType: 'feed',
+            content: {
+              title: SHARE_TITLE,
+              description: SHARE_DESC,
+              imageUrl: SHARE_IMAGE,
+              imageWidth: 1200,
+              imageHeight: 630,
+              link: { mobileWebUrl: SHARE_URL, webUrl: SHARE_URL }
+            },
+            buttons: [{
+              title: '오늘의 뉴스 보기',
+              link: { mobileWebUrl: SHARE_URL, webUrl: SHARE_URL }
+            }]
+          });
+          if (ret && typeof ret.catch === 'function') {
+            ret.catch(function () { shareSetStatus(SHARE_ERR_SEND); });
+          }
+        } catch (e) {
+          shareSetStatus(SHARE_ERR_SEND);
+        }
+      }
+
+      if (!shareMode) { return; }
+      var kakaoOk = kakaoInit();
+      if (!kakaoOk) { shareSetStatus(SHARE_ERR_LOAD); }
+      if (shareBtn) { shareBtn.addEventListener('click', shareToKakao); }
+      syncShareSpace();
+      window.addEventListener('resize', syncShareSpace);
+      if (shareBarEl && window.ResizeObserver) {
+        try { new ResizeObserver(syncShareSpace).observe(shareBarEl); } catch (e) {}
+      }
     })();
   </script>
 </body>
