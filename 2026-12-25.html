@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#101f38" />
+  <script>
+    // 카톡 공유 모드(?share=1)에서만 하단 공유 버튼을 보여 준다. 일반 방문 화면은 그대로 유지.
+    (function () {
+      var q = new URLSearchParams(location.search);
+      if (q.get('share') === '1') { document.documentElement.classList.add('share-mode'); }
+    })();
+  </script>
+  <title>시디놀의 아침 뉴스 · 2026년 12월 25일 (금)</title>
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="오늘의 AI 뉴스 5선 바로 보기" />
+  <meta property="og:description" content="AI 에이전트 전문강사가 매일 아침 7시 30분 엄선해 정리합니다." />
+  <meta property="og:url" content="https://imaimd1308-cell.github.io/sidinol-news/2026-12-25.html" />
+  <meta property="og:image" content="https://imaimd1308-cell.github.io/sidinol-news/2026-12-25-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="시디놀의 아침 뉴스 2026년 12월 24일 — 오늘의 AI 소식 5선 카드" />
+  <style>
+    :root {
+      --navy-deep: #0a1628;
+      --navy: #101f38;
+      --navy-2: #172a4a;
+      --gold: #c8a45d;
+      --gold-soft: #e6cf9b;
+      --gold-deep: #94722f;
+      --ivory: #faf7f0;
+      --paper: #ffffff;
+      --ink: #17243c;
+      --muted: #5b6474;
+      --line: #e7dfd0;
+      --line-soft: #f1ebdf;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      padding: 0 0 calc(32px + env(safe-area-inset-bottom));
+      background: var(--ivory);
+      color: var(--ink);
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 0 16px; }
+
+    /* ---------- 상단 헤더 ---------- */
+    .hero {
+      background: linear-gradient(165deg, var(--navy-2) 0%, var(--navy) 55%, var(--navy-deep) 100%);
+      color: var(--ivory);
+      padding: 20px 0 26px;
+      border-bottom: 3px solid var(--gold);
+    }
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .back-link {
+      display: inline-flex;
+      flex: none;
+      align-items: center;
+      min-height: 34px;
+      padding: 0 15px;
+      white-space: nowrap;
+      border: 1px solid rgba(230, 207, 155, 0.6);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--gold-soft);
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.2s ease;
+    }
+    .back-link:active,
+    .back-link:hover { background: rgba(230, 207, 155, 0.14); }
+    .back-link[hidden] { display: none; }
+    .eyebrow {
+      margin: 20px 0 0;
+      color: var(--gold);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+    }
+    h1 {
+      margin: 6px 0 0;
+      color: var(--ivory);
+      font-size: 29px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+    }
+    .meta {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      color: rgba(250, 247, 240, 0.76);
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    /* ---------- 기사 카드 ---------- */
+    .cards {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    article {
+      background: var(--paper);
+      border: 1px solid var(--gold);
+      border-left: 3px solid var(--gold);
+      border-radius: 12px;
+      padding: 9px 14px 10px;
+      box-shadow: 0 8px 20px rgba(16, 31, 56, 0.07);
+    }
+    .num-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 3px;
+    }
+    .num {
+      display: inline-block;
+      color: var(--gold-deep);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+    }
+    .source {
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .card-head {
+      display: flex;
+      align-items: stretch;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 5px;
+    }
+    .card-head-left {
+      min-width: 0;
+      flex: 1;
+    }
+    h2 {
+      margin: 0;
+      color: var(--navy);
+      font-size: 15.5px;
+      font-weight: 800;
+      line-height: 1.32;
+      letter-spacing: -0.025em;
+    }
+    p { margin: 0; color: var(--muted); font-size: 14.5px; line-height: 1.62; }
+    .src-link {
+      display: inline-flex;
+      flex: none;
+      align-items: center;
+      justify-content: center;
+      padding: 0 13px;
+      border: 1.5px solid var(--gold);
+      border-radius: 10px;
+      background: var(--navy);
+      color: #faf7f0;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: opacity 0.2s ease;
+    }
+    .src-link:hover,
+    .src-link:active { opacity: 0.88; }
+
+    /* ---------- 지난 뉴스 ---------- */
+    h2.section {
+      margin: 30px 0 12px;
+      color: var(--navy);
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+    }
+    .archive {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(16, 31, 56, 0.05);
+    }
+    .archive a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 16px 18px;
+      text-decoration: none;
+      color: inherit;
+      border-bottom: 1px solid var(--line-soft);
+    }
+    .archive a:last-child { border-bottom: none; }
+    .archive a:active { background: #f6efe0; }
+    .archive .d { color: var(--navy); font-size: 15.5px; font-weight: 700; }
+    .archive .n { margin-top: 2px; color: var(--muted); font-size: 12.5px; }
+    .archive .arrow { flex: none; color: var(--gold-deep); font-size: 15px; font-weight: 700; }
+
+    .note {
+      margin-top: 12px;
+      padding-left: 12px;
+      border-left: 2px solid var(--gold-soft);
+      color: var(--muted);
+      font-size: 12.5px;
+      line-height: 1.7;
+    }
+
+    /* ---------- 연·월 / 날짜 2단 드롭다운 ---------- */
+    .picker {
+      margin-top: 14px;
+      padding: 16px;
+      border-radius: 14px;
+      background: linear-gradient(165deg, var(--navy-2) 0%, var(--navy) 55%, var(--navy-deep) 100%);
+      border: 1px solid var(--navy-2);
+      box-shadow: 0 10px 24px rgba(16, 31, 56, 0.12);
+    }
+    .picker-title {
+      margin: 0 0 12px;
+      color: var(--gold);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+    }
+    .picker-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .field {
+      flex: 1 1 230px;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .field-label {
+      color: rgba(250, 247, 240, 0.72);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .news-select {
+      display: block;
+      width: 100%;
+      min-width: 0;
+      height: 44px;
+      padding: 0 34px 0 15px;
+      border: 1px solid rgba(230, 207, 155, 0.6);
+      border-radius: 999px;
+      background:
+        linear-gradient(45deg, transparent 50%, var(--gold-soft) 50%) right 16px center / 6px 6px no-repeat,
+        rgba(255, 250, 240, 0.06);
+      color: #fffaf0;
+      font: inherit;
+      font-size: 0.95rem;
+      font-weight: 800;
+      text-overflow: ellipsis;
+      appearance: none;
+      -webkit-appearance: none;
+      cursor: pointer;
+    }
+    .news-select:focus-visible {
+      outline: 2px solid var(--gold-soft);
+      outline-offset: 2px;
+    }
+    .news-select option {
+      background: #ffffff;
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .picker-note {
+      margin: 10px 0 0;
+      color: rgba(250, 247, 240, 0.62);
+      font-size: 11.5px;
+      line-height: 1.6;
+    }
+
+    footer {
+      margin-top: 26px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12.5px;
+      text-align: center;
+      line-height: 1.75;
+    }
+    footer strong { color: var(--navy); font-weight: 700; }
+
+    /* ---------- 카톡 공유 모드 (?share=1): 하단 노란 카카오 버튼 ---------- */
+    .share-bar { display: none; }
+    .share-mode .share-bar {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 8px;
+      position: fixed;
+      left: 50%;
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
+      transform: translateX(-50%);
+      width: min(calc(100vw - 24px), 496px);
+      z-index: 55;
+    }
+    /* 하단 고정 공유 바(높이 --share-h)에 푸터가 가리지 않도록 본문 아래 여백을 비운다 */
+    .share-mode body {
+      padding-bottom: calc(env(safe-area-inset-bottom, 0px) + var(--share-h, 54px) + 28px);
+    }
+    .share-btn {
+      width: 100%;
+      height: 54px;
+      border: 0;
+      border-radius: 16px;
+      font-family: inherit;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      color: #191600;
+      background: #fee500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      box-shadow: 0 8px 22px rgba(16, 31, 56, 0.28), 0 0 16px rgba(254, 229, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      -webkit-user-select: none;
+      user-select: none;
+      transition: transform 0.12s ease, filter 0.2s ease;
+    }
+    .share-btn:active { transform: scale(0.97); filter: brightness(0.96); }
+    .share-status {
+      margin: 0;
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.4;
+      text-align: center;
+      color: #ffe9a8;
+      background: rgba(16, 31, 56, 0.95);
+      border: 1px solid rgba(200, 164, 93, 0.75);
+      box-shadow: 0 8px 20px rgba(16, 31, 56, 0.25);
+    }
+    .share-status:empty { display: none; }
+
+    @media (max-width: 380px) {
+      h1 { font-size: 25px; }
+      h2 { font-size: 17px; }
+      p { font-size: 14.5px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-top">
+        <a class="back-link" href="https://imaimd1308-cell.github.io/instructor-page/">포트폴리오</a>
+        <a class="back-link" id="todayNewsLink" href="./index.html" hidden>← 오늘 뉴스</a>
+      </div>
+      <p class="eyebrow">SIDINOL · DAILY AI BRIEF</p>
+      <h1>시디놀의 아침 뉴스</h1>
+      <div class="meta">
+        <span>2026년 12월 25일 (금)</span>
+        <span>오늘의 주요 AI 소식 5선</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="cards">
+      <article>
+        <div class="card-head">
+          <div class="card-head-left">
+            <div class="num-row">
+              <span class="num">01 ·</span>
+              <span class="source">연합뉴스</span>
+            </div>
+            <h2>AI 부정 검증대상 8천901명</h2>
+          </div>
+          <a class="src-link" href="https://www.yna.co.kr/view/AKR20261224170600530" target="_blank" rel="noopener">원문 ↗</a>
+        </div>
+        <p>노동부가 국가자격시험 응시자 450만명 중 AI 부정 검증 대상 8천901명을 일차로 추렸습니다.</p>
+      </article>
+
+      <article>
+        <div class="card-head">
+          <div class="card-head-left">
+            <div class="num-row">
+              <span class="num">02 ·</span>
+              <span class="source">연합뉴스</span>
+            </div>
+            <h2>네이버 AI 버드, 생산성 1위</h2>
+          </div>
+          <a class="src-link" href="https://www.yna.co.kr/view/AKR20261224041700017" target="_blank" rel="noopener">원문 ↗</a>
+        </div>
+        <p>네이버 AI 에이전트 '버드'가 출시 일주일 만에 구글 플레이 생산성 부문 1위에 올랐습니다.</p>
+      </article>
+
+      <article>
+        <div class="card-head">
+          <div class="card-head-left">
+            <div class="num-row">
+              <span class="num">03 ·</span>
+              <span class="source">연합뉴스</span>
+            </div>
+            <h2>예금보험공사 '예솜AI' 출시</h2>
+          </div>
+          <a class="src-link" href="https://www.yna.co.kr/view/AKR20261224056000002" target="_blank" rel="noopener">원문 ↗</a>
+        </div>
+        <p>예금보험공사가 일상 언어로 제도와 업무를 안내하는 대화형 AI '예솜AI'를 선보였습니다.</p>
+      </article>
+
+      <article>
+        <div class="card-head">
+          <div class="card-head-left">
+            <div class="num-row">
+              <span class="num">04 ·</span>
+              <span class="source">연합뉴스</span>
+            </div>
+            <h2>네덜란드, 메타 AI안경 판매 중단</h2>
+          </div>
+          <a class="src-link" href="https://www.yna.co.kr/view/AKR20261224171451098" target="_blank" rel="noopener">원문 ↗</a>
+        </div>
+        <p>네덜란드 법원이 메타 스마트 안경 판매 중단을 명령하고 AI 학습 활용도 금지했습니다.</p>
+      </article>
+
+      <article>
+        <div class="card-head">
+          <div class="card-head-left">
+            <div class="num-row">
+              <span class="num">05 ·</span>
+              <span class="source">연합뉴스</span>
+            </div>
+            <h2>AI 해킹 배후에 중국 모델 3종</h2>
+          </div>
+          <a class="src-link" href="https://www.yna.co.kr/view/AKR20261224061600009" target="_blank" rel="noopener">원문 ↗</a>
+        </div>
+        <p>FT는 딥시크·키미·GLM 등 중국 모델을 결합해 AI 해킹에 악용하고 있다고 보도했습니다.</p>
+      </article>
+    </div>
+
+    <h2 class="section" id="pastTitle">지난 뉴스 보기</h2>
+    <nav class="archive" id="recentList" aria-labelledby="pastTitle">
+      <a href="./2026-12-25.html">
+        <span>
+          <div class="d">2026년 12월 25일 (금)</div>
+          <div class="n">AI 부정 검증대상 8천901명 외 4건</div>
+        </span>
+        <span class="arrow">→</span>
+      </a>
+      <a href="./2026-12-24.html">
+        <span>
+          <div class="d">2026년 12월 24일 (목)</div>
+          <div class="n">AI 비서 클릭, 일주일 만에 중단 외 4건</div>
+        </span>
+        <span class="arrow">→</span>
+      </a>
+      <a href="./2026-12-23.html">
+        <span>
+          <div class="d">2026년 12월 23일 (수)</div>
+          <div class="n">AI 노래도 이제 저작권료 받는다 외 4건</div>
+        </span>
+        <span class="arrow">→</span>
+      </a>
+    </nav>
+    <p class="note">최근 3일치만 목록으로 보여 드립니다. 그 이전 날짜는 아래에서 연·월을 고르고 날짜를 고르면 바로 열립니다.</p>
+
+    <div class="picker">
+      <p class="picker-title">지난 호 찾기</p>
+      <div class="picker-row">
+        <div class="field">
+          <label class="field-label" for="monthSelect">연·월 선택</label>
+          <select class="news-select" id="monthSelect">
+            <option value="2026-12">2026년 12월</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="field-label" for="daySelect">날짜 선택</label>
+          <select class="news-select" id="daySelect">
+            <option value="2026-12-25">12월 25일 (금) · 5건</option>
+            <option value="2026-12-24">12월 24일 (목) · 5건</option>
+            <option value="2026-12-23">12월 23일 (수) · 5건</option>
+            <option value="2026-12-22">12월 22일 (화) · 5건</option>
+            <option value="2026-12-21">12월 21일 (월) · 5건</option>
+            <option value="2026-12-20">12월 20일 (일) · 5건</option>
+            <option value="2026-12-19">12월 19일 (토) · 5건</option>
+            <option value="2026-12-18">12월 18일 (금) · 5건</option>
+            <option value="2026-12-17">12월 17일 (목) · 5건</option>
+          </select>
+        </div>
+      </div>
+      <p class="picker-note">실제로 발행된 연·월과 날짜만 나옵니다. 날짜를 고르면 그날 호가 바로 열립니다.</p>
+    </div>
+
+    <footer>
+      <strong>시디놀의 아침 뉴스</strong> · 매일 아침 7시 30분 업데이트<br />
+      기사의 핵심 사실만 요약해 원문 링크와 함께 전해 드립니다.<br />
+      이 페이지는 2026년 12월 25일(금) 호로 영구 보관됩니다.
+    </footer>
+  </main>
+
+  <div class="share-bar" id="shareBar">
+    <p class="share-status" id="shareStatus" role="status" aria-live="polite"></p>
+    <button class="share-btn" id="shareBtn" type="button">카카오톡으로 카드 보내기</button>
+  </div>
+
+  <script>
+    (function () {
+      /* 발행 목록. archive.json을 읽지 못할 때(오프라인·file:// 등) 쓰는 대비값입니다. */
+      var FALLBACK = [
+        { date: "2026-12-25", label: "2026년 12월 25일 (금)", month: "2026-12", monthLabel: "2026년 12월", count: 5, headline: "AI 부정 검증대상 8천901명 외 4건" },
+        { date: "2026-12-24", label: "2026년 12월 24일 (목)", month: "2026-12", monthLabel: "2026년 12월", count: 5, headline: "AI 비서 클릭, 일주일 만에 중단 외 4건" },
+        { date: "2026-12-23", label: "2026년 12월 23일 (수)", month: "2026-12", monthLabel: "2026년 12월", count: 5, headline: "AI 노래도 이제 저작권료 받는다 외 4건" },
+        { date: "2026-12-22", label: "2026년 12월 22일 (화)", month: "2026-12", monthLabel: "2026년 12월", count: 5, headline: "오픈AI 실험 AI, 가상 결혼식 외 4건" },
+        { date: "2026-12-21", label: "2026년 12월 21일 (월)", month: "2026-12", monthLabel: "2026년 12월", count: 5, headline: "카드업계, AI 대리결제 공동 대응 외 4건" },
+        { date: "2026-12-20", label: "2026년 12월 20일 (일)", month: "2026-12", monthLabel: "2026년 12월", count: 5, headline: "정부, AI로 AI 해킹 막는다 외 4건" },
+        { date: "2026-12-19", label: "2026년 12월 19일 (토)", month: "2026-12", monthLabel: "2026년 12월", count: 5, headline: "일상어로 특허 찾고 AI에 묻는다 외 4건" },
+        { date: "2026-12-18", label: "2026년 12월 18일 (금)", month: "2026-12", monthLabel: "2026년 12월", count: 5, headline: "클로드, 말로 메일 쓰고 통역도 외 4건" },
+        { date: "2026-12-17", label: "2026년 12월 17일 (목)", month: "2026-12", monthLabel: "2026년 12월", count: 5, headline: "모두의 AI, 첫날 엉뚱한 답변 논란 외 4건" }
+      ];
+      var monthSelect = document.getElementById("monthSelect");
+      var daySelect = document.getElementById("daySelect");
+      var recentList = document.getElementById("recentList");
+      var cache = FALLBACK;
+
+      function shortLabel(item) {
+        return item.label.replace(/^\d{4}년\s*/, "");
+      }
+
+      function fillDays(items, month) {
+        daySelect.innerHTML = "";
+        items.filter(function (it) { return it.month === month; })
+          .sort(function (a, b) { return a.date < b.date ? 1 : -1; })
+          .forEach(function (it, i) {
+            var opt = document.createElement("option");
+            opt.value = it.date;
+            opt.textContent = shortLabel(it) + " · " + it.count + "건";
+            if (i === 0) { opt.selected = true; }
+            daySelect.appendChild(opt);
+          });
+      }
+
+      function monthsOf(items) {
+        var seen = [];
+        items.forEach(function (it) {
+          if (seen.indexOf(it.month) === -1) { seen.push(it.month); }
+        });
+        return seen.sort().reverse();
+      }
+
+      function fillMonths(items) {
+        var months = monthsOf(items);
+        monthSelect.innerHTML = "";
+        months.forEach(function (month, i) {
+          var found = items.filter(function (it) { return it.month === month; })[0];
+          var opt = document.createElement("option");
+          opt.value = month;
+          opt.textContent = found.monthLabel;
+          if (i === 0) { opt.selected = true; }
+          monthSelect.appendChild(opt);
+        });
+        fillDays(items, months[0]);
+      }
+
+      function fillRecent(items) {
+        var latest = items.slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; }).slice(0, 3);
+        if (!latest.length) { return; }
+        recentList.innerHTML = "";
+        latest.forEach(function (it) {
+          var a = document.createElement("a");
+          a.href = "./" + it.date + ".html";
+          var box = document.createElement("span");
+          var d = document.createElement("div");
+          d.className = "d";
+          d.textContent = it.label;
+          var n = document.createElement("div");
+          n.className = "n";
+          n.textContent = it.headline || ("오늘의 AI 소식 " + it.count + "건");
+          box.appendChild(d);
+          box.appendChild(n);
+          var arrow = document.createElement("span");
+          arrow.className = "arrow";
+          arrow.textContent = "→";
+          a.appendChild(box);
+          a.appendChild(arrow);
+          recentList.appendChild(a);
+        });
+      }
+
+      function render(items) {
+        var list = (items || []).filter(function (it) { return it && it.date && it.month; });
+        if (!list.length) { list = FALLBACK; }
+        cache = list;
+        fillMonths(list);
+        fillRecent(list);
+      }
+
+      monthSelect.addEventListener("change", function () {
+        fillDays(cache, monthSelect.value);
+      });
+
+      daySelect.addEventListener("change", function () {
+        if (daySelect.value) {
+          window.location.href = "./" + daySelect.value + ".html";
+        }
+      });
+
+      render(FALLBACK);
+
+      fetch("./archive.json", { cache: "no-cache" })
+        .then(function (res) { return res.ok ? res.json() : Promise.reject(new Error("no archive")); })
+        .then(function (data) {
+          render(data);
+        })
+        .catch(function () {
+          /* 대비값 유지 */
+        });
+    })();
+
+    /* 이 호가 archive.json의 최신 호가 아닐 때만 상단에 ← 오늘 뉴스 버튼을 보여 줍니다. */
+    (function () {
+      var link = document.getElementById("todayNewsLink");
+      if (!link) { return; }
+      fetch("./archive.json", { cache: "no-cache" })
+        .then(function (res) { return res.ok ? res.json() : Promise.reject(new Error("no archive")); })
+        .then(function (data) {
+          var list = (data || []).filter(function (it) { return it && it.date; });
+          if (!list.length) { return; }
+          var latest = list.reduce(function (a, b) { return a.date > b.date ? a : b; }).date;
+          if (latest !== "2026-12-25") { link.hidden = false; }
+        })
+        .catch(function () {
+          /* 확인하지 못하면 숨긴 채로 둡니다. */
+        });
+    })();
+  </script>
+
+  <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.4/kakao.min.js" onerror="window.__kakaoSdkFailed=true"></script>
+  <script>
+    /* ── 카카오톡 카드 공유 (?share=1) ── */
+    (function () {
+      var KAKAO_JS_KEY = 'fc69733a584ccb30ce1853f29b4a49c8';
+      var SHARE_URL = 'https://imaimd1308-cell.github.io/sidinol-news/2026-12-25.html';
+      var SHARE_IMAGE = 'https://imaimd1308-cell.github.io/sidinol-news/2026-12-25-card.png';
+      var SHARE_TITLE = '시디놀의 아침 AI 뉴스 · 12월 25일 (금)';
+      var SHARE_DESC = '1. AI 부정 검증대상 8천901명\n2. 네이버 AI 버드, 생산성 1위\n3. 예금보험공사 \'예솜AI\' 출시\n4. 네덜란드, 메타 AI안경 판매 중단\n5. AI 해킹 배후에 중국 모델 3종';
+      var SHARE_ERR_LOAD = '카카오톡 공유 기능을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.';
+      var SHARE_ERR_SEND = '카카오톡 공유를 띄우지 못했습니다. 잠시 후 다시 시도해 주세요.';
+      var shareMode = document.documentElement.classList.contains('share-mode');
+      var shareBtn = document.getElementById('shareBtn');
+      var shareStatus = document.getElementById('shareStatus');
+      var shareBarEl = document.getElementById('shareBar');
+
+      function shareSetStatus(text) {
+        if (shareStatus) { shareStatus.textContent = text || ''; }
+        syncShareSpace();
+      }
+      /* 카톡 공유 바(안내 문구 포함)의 실제 높이를 재어 하단 여백에 반영한다 */
+      function syncShareSpace() {
+        if (!shareMode || !shareBarEl) { return; }
+        var h = shareBarEl.offsetHeight || 54;
+        document.documentElement.style.setProperty('--share-h', h + 'px');
+      }
+      function kakaoSdk() {
+        // SDK 2.7.x는 Kakao.init() 전에는 Kakao.Share 모듈을 만들어 두지 않는다.
+        return typeof window.Kakao !== 'undefined' && window.Kakao &&
+          typeof window.Kakao.init === 'function' && typeof window.Kakao.isInitialized === 'function';
+      }
+      function kakaoReady() {
+        return kakaoSdk() && !!window.Kakao.Share && typeof window.Kakao.Share.sendDefault === 'function';
+      }
+      function kakaoInit() {
+        if (!kakaoSdk()) { return false; }
+        try {
+          if (!window.Kakao.isInitialized()) { window.Kakao.init(KAKAO_JS_KEY); }
+          return !!window.Kakao.isInitialized() && kakaoReady();
+        } catch (e) { return false; }
+      }
+      function shareToKakao() {
+        if (!kakaoInit()) {
+          shareSetStatus(SHARE_ERR_LOAD);
+          return;
+        }
+        shareSetStatus('');
+        try {
+          var ret = window.Kakao.Share.sendDefault({
+            objectType: 'feed',
+            content: {
+              title: SHARE_TITLE,
+              description: SHARE_DESC,
+              imageUrl: SHARE_IMAGE,
+              imageWidth: 1200,
+              imageHeight: 630,
+              link: { mobileWebUrl: SHARE_URL, webUrl: SHARE_URL }
+            },
+            buttons: [{
+              title: '오늘의 뉴스 보기',
+              link: { mobileWebUrl: SHARE_URL, webUrl: SHARE_URL }
+            }]
+          });
+          if (ret && typeof ret.catch === 'function') {
+            ret.catch(function () { shareSetStatus(SHARE_ERR_SEND); });
+          }
+        } catch (e) {
+          shareSetStatus(SHARE_ERR_SEND);
+        }
+      }
+
+      if (!shareMode) { return; }
+      var kakaoOk = kakaoInit();
+      if (!kakaoOk) { shareSetStatus(SHARE_ERR_LOAD); }
+      if (shareBtn) { shareBtn.addEventListener('click', shareToKakao); }
+      syncShareSpace();
+      window.addEventListener('resize', syncShareSpace);
+      if (shareBarEl && window.ResizeObserver) {
+        try { new ResizeObserver(syncShareSpace).observe(shareBarEl); } catch (e) {}
+      }
+    })();
+  </script>
+</body>
+</html>
